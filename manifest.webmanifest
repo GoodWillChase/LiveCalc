@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "结单计算器",
+  "short_name": "结单",
+  "description": "直播间结单：上区价位统计可点加减，下区保留原始顺序，导出纯文本账本",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f7f8",
+  "theme_color": "#f7f7f8",
+  "icons": []
+}
