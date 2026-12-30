@@ -2,6 +2,19 @@
 
 本应用是**纯静态单页 PWA**，没有构建步骤、没有后端、没有依赖。部署的本质就是把 `index.html`、`manifest.webmanifest`、`sw.js` 三个文件放到一个 **HTTPS 静态托管**上，然后用 Safari「添加到主屏幕」一次。
 
+## 当前线上地址（已部署）
+
+- **仓库**：`https://github.com/GoodWillChase/calc-jiedan`（public，main 分支根目录）
+- **访问地址**：`https://goodwillchase.github.io/calc-jiedan/`
+- **iPhone 添加主屏**：Safari 打开上面地址 → 分享 → 添加到主屏幕，命名「结单」
+- **以后更新（一条命令）**：在 `/Users/zhang/code/Calc` 下执行
+
+  ```bash
+  git add -A && git commit -m "更新描述" && git push
+  ```
+
+  发版前记得按下面第四节递增 `APP_VER` 与 `sw.js` 的 `CACHE`。本地调研文档已写进 `.gitignore`，`git add -A` 不会把它们推上去。
+
 ## 一、最省事且最好更新的方案：GitHub Pages
 
 适合：已经有 GitHub 账号（或愿意注册），以后改完代码一条 `git push` 就更新，永久免费 HTTPS。
