@@ -19,6 +19,7 @@
   --accent-soft:#e9f0ff; --accent-line:#cbdcff; --grid:rgba(0,0,0,.035);
   --fs-xs:11px; --fs-sm:13px; --fs-md:16px; --fs-lg:18px; --fs-total:28px;
   --radius:9px; --row-h:30px; --key-h:48px;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 html[data-font="sm"]{--fs-xs:10px;--fs-sm:11px;--fs-md:14px;--fs-lg:16px;--fs-total:25px}
 html[data-font="lg"]{--fs-xs:12px;--fs-sm:14px;--fs-md:18px;--fs-lg:20px;--fs-total:32px}
@@ -44,7 +45,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 /* A 固定头：两行 */
 /* 安全区由顶栏自己吸收，让状态栏与顶栏同色，不出现单独的空白带 */
 header{flex:none;padding:calc(2px + env(safe-area-inset-top)) 8px 3px;
-  border-bottom:1px solid var(--sep);background:var(--surface)}
+  border-bottom:1px solid var(--sep);background:var(--surface);
+  background:color-mix(in srgb,var(--surface) 86%,transparent);
+  backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%)}
 .hd-top{display:flex;align-items:center;gap:2px;min-height:34px}
 .hd-title{font-size:var(--fs-lg);font-weight:600;flex:1;min-width:0;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -62,7 +65,10 @@ header{flex:none;padding:calc(2px + env(safe-area-inset-top)) 8px 3px;
 
 /* 记录切换 */
 #bills-bar{flex:none;display:flex;gap:4px;align-items:center;overflow-x:auto;
-  padding:4px 10px;background:var(--surface);border-bottom:1px solid var(--sep);scrollbar-width:none}
+  padding:4px 10px;background:var(--surface);
+  background:color-mix(in srgb,var(--surface) 86%,transparent);
+  backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+  border-bottom:1px solid var(--sep);scrollbar-width:none}
 #bills-bar::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:34px;padding:0 12px;border-radius:17px;background:var(--surface2);
   display:flex;align-items:center;gap:5px;font-size:var(--fs-sm);white-space:nowrap;
@@ -100,11 +106,13 @@ header{flex:none;padding:calc(2px + env(safe-area-inset-top)) 8px 3px;
 .pchip.zero{border-style:dashed;color:var(--tertiary)}
 .pchip.zero .n{color:var(--tertiary)}
 .pchip.neg{border-color:var(--warn)}
-.pchip.flash{animation:flash .45s ease}
-.pchip.dec{animation:decFlash .6s ease;border-color:var(--warn)}
-@keyframes decFlash{0%{box-shadow:0 0 0 3px var(--warn);transform:scale(.94)}100%{box-shadow:none;transform:scale(1)}}
+.pchip.flash{animation:flash .35s var(--ease)}
+.pchip.dec{animation:decFlash .5s var(--ease);border-color:var(--warn)}
+@keyframes decFlash{0%{box-shadow:0 0 0 3px var(--warn);transform:translateY(-2px) scale(.94)}
+  30%{transform:translateX(-3px)}55%{transform:translateX(3px)}100%{box-shadow:none;transform:none}}
 .pchip.pressed{box-shadow:0 0 0 2px var(--warn)}
-@keyframes flash{0%{box-shadow:0 0 0 2px var(--accent)}100%{box-shadow:none}}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--accent);transform:translateY(-2px) scale(.96)}
+  55%{box-shadow:0 0 0 1px var(--accent);transform:translateY(0) scale(1.02)}100%{box-shadow:none;transform:none}}
 .empty{padding:8px 2px;color:var(--tertiary);font-size:var(--fs-xs)}
 
 /* C 下区：整体一行式内联流水（无逐行累计） */
@@ -120,10 +128,15 @@ header{flex:none;padding:calc(2px + env(safe-area-inset-top)) 8px 3px;
 .rtoken .val{font-variant-numeric:tabular-nums}
 .rtoken.opm{background:var(--surface2)}
 .rtoken.last{box-shadow:inset 2px 0 0 var(--accent)}
+.rtoken.new{animation:tokenIn .28s var(--ease)}
+@keyframes tokenIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 .rtoken .tag{margin-left:4px;font-size:var(--fs-xs);color:var(--tertiary)}
 
 /* D 输入行 */
-#inputbar{flex:none;background:var(--surface);border-top:1px solid var(--sep);padding:4px 10px}
+#inputbar{flex:none;background:var(--surface);
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+  border-top:1px solid var(--sep);padding:4px 10px}
 .keys{display:flex;gap:6px;align-items:center;min-height:40px}
 .key{min-height:40px;min-width:40px;padding:0 9px;border-radius:8px;background:var(--surface2);
   color:var(--text);font-size:var(--fs-md);font-weight:600;flex:none}
@@ -144,7 +157,10 @@ header{flex:none;padding:calc(2px + env(safe-area-inset-top)) 8px 3px;
 .preview b{color:var(--secondary);font-weight:500}
 
 /* E 默认数字键盘：FlexiCalc 式大按键、柔和立体层次 */
-#keypad{flex:none;background:var(--surface);border-top:1px solid var(--sep);
+#keypad{flex:none;background:var(--surface);
+  background:color-mix(in srgb,var(--surface) 86%,transparent);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-top:1px solid var(--sep);
   padding:5px 10px 7px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 #keypad .key{min-width:0;width:100%;min-height:var(--key-h);padding:0;font-size:var(--fs-lg);
   font-weight:600;border-radius:10px;background:var(--surface2);border:1px solid transparent;
@@ -157,8 +173,22 @@ header{flex:none;padding:calc(2px + env(safe-area-inset-top)) 8px 3px;
 #keypad .key:active{background:var(--accent);color:var(--accent-text);transform:scale(.96)}
 #keypad .key:nth-child(4n):active,#keypad .key:last-child:active{filter:brightness(.88)}
 #keypad .key.span2{grid-column:span 2}
-body.no-keypad #keypad,body.sheet-open #keypad{display:none}
-body.sheet-open #inputbar{display:none}
+
+/* 键盘整体收放：高度过渡 + 内容轻微下移淡出，不闪不跳 */
+#dock{flex:none;overflow:hidden;transition:height .28s var(--ease)}
+#dock>*{transition:transform .28s var(--ease),opacity .2s ease}
+body.no-keypad #dock,body.sheet-open #dock{height:0!important}
+body.no-keypad #dock>*,body.sheet-open #dock>*{transform:translateY(24px);opacity:0;pointer-events:none}
+/* 键盘收起后的右下角唤回浮标 */
+#kbd-fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));
+  width:48px;height:48px;border-radius:24px;background:var(--accent);color:var(--accent-text);
+  display:grid;place-items:center;box-shadow:0 4px 16px rgba(47,111,237,.35);z-index:30;
+  opacity:0;transform:scale(.8);pointer-events:none;transition:opacity .2s ease,transform .28s var(--ease)}
+#kbd-fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+#kbd-fab.show{opacity:1;transform:scale(1);pointer-events:auto}
+/* 收起键盘后 toast 上移 */
+body.no-keypad #toast{bottom:calc(74px + env(safe-area-inset-bottom))}
 
 /* 矮屏收紧，保证价位区与流水区仍可滚动 */
 @media (max-height:640px){
@@ -171,9 +201,25 @@ body.sheet-open #inputbar{display:none}
 
 /* sheet */
 .sheet-mask{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:40;display:flex;
-  align-items:flex-end;justify-content:center}
-.sheet{width:100%;max-width:560px;max-height:calc(var(--vvh,100dvh) - 12px);overflow-y:auto;background:var(--surface);
-  border-radius:12px 12px 0 0;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
+  align-items:flex-end;justify-content:center;animation:fadeIn .18s ease}
+.sheet{width:100%;max-width:560px;max-height:calc(var(--vvh,100dvh) - 12px);overflow-y:auto;
+  background:var(--surface);background:color-mix(in srgb,var(--surface) 94%,transparent);
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  border-radius:12px 12px 0 0;padding:8px 12px calc(12px + env(safe-area-inset-bottom));
+  animation:sheetIn .34s var(--ease)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+/* 锚定在流水 token 旁的轻量操作浮层 */
+.pop-mask{position:fixed;inset:0;background:rgba(0,0,0,.18);z-index:40;animation:fadeIn .16s ease}
+.pop{position:fixed;z-index:41;width:230px;max-width:calc(100vw - 16px);
+  background:var(--surface);background:color-mix(in srgb,var(--surface) 94%,transparent);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid var(--sep);border-radius:12px;padding:8px 10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.16);animation:popIn .22s var(--ease)}
+.pop h3{font-size:var(--fs-sm);margin:0 0 6px;color:var(--secondary);font-weight:600}
+.pop .field{margin:4px 0}
+.pop .btn{min-height:34px;width:100%;text-align:left}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
 .sheet h2{font-size:var(--fs-lg);margin:0 0 6px;display:flex;align-items:center;gap:8px}
 .sheet h2 .spacer{flex:1}
 .field{display:flex;align-items:center;gap:5px;margin:5px 0;flex-wrap:wrap}
@@ -196,14 +242,21 @@ pre.preview-box{background:var(--bg);border:1px solid var(--sep);border-radius:7
 .divider{height:1px;background:var(--sep);margin:8px 0}
 #toast{position:fixed;left:50%;bottom:calc(190px + env(safe-area-inset-bottom));transform:translateX(-50%);
   background:var(--text);color:var(--bg);padding:7px 12px;border-radius:9px;font-size:var(--fs-sm);
-  z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:88vw;text-align:center}
-body.no-keypad #toast,body.sheet-open #toast{bottom:calc(54px + env(safe-area-inset-bottom))}
-#toast.show{opacity:.94}
+  z-index:60;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .24s var(--ease);
+  max-width:88vw;text-align:center}
+body.sheet-open #toast{bottom:calc(54px + env(safe-area-inset-bottom))}
+#toast.show{opacity:.94;transform:translateX(-50%) translateY(0)}
+#toast:not(.show){transform:translateX(-50%) translateY(8px)}
 #toast.warn{background:var(--warn);color:#fff;font-size:var(--fs-md);font-weight:600;
   padding:10px 16px;border-radius:11px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .warn-bar{flex:none;background:var(--surface2);color:var(--warn);font-size:var(--fs-xs);
   padding:2px 8px;display:flex;gap:5px;align-items:center;min-height:18px}
 .warn-bar span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 无障碍：系统要求减少动效时降级 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
@@ -249,6 +302,7 @@ body.no-keypad #toast,body.sheet-open #toast{bottom:calc(54px + env(safe-area-in
     <div id="rows"></div>
   </section>
 
+  <div id="dock">
   <footer id="inputbar">
     <div class="keys">
       <button class="key" id="key-minus" title="减项模式">−</button>
@@ -259,15 +313,19 @@ body.no-keypad #toast,body.sheet-open #toast{bottom:calc(54px + env(safe-area-in
   </footer>
 
   <div id="keypad"></div>
+  </div>
 </div>
 
 <div id="sheets"></div>
 <div id="toast"></div>
+<button id="kbd-fab" title="展开数字键盘" aria-label="展开数字键盘">
+  <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h.01M8 16h8"/></svg>
+</button>
 <input type="file" id="file-input" accept=".txt,.md,text/plain,text/markdown" class="hide">
 
 <script>
 "use strict";
-var APP_VER="2026.12.31d"; /* 发版时改这里，并同步递增 sw.js 的 CACHE 版本 */
+var APP_VER="2026.12.31e"; /* 发版时改这里，并同步递增 sw.js 的 CACHE 版本 */
 /* ============================================================
    结单计算器 Demo —— 文本为唯一事实源
    Kalkyl：自定义计算键盘、结构化行/序号、即时结果、纯文本文件、本地化数字格式
@@ -581,17 +639,22 @@ function render(){
   $("#ledger-count").textContent=" "+c.rows.length+" 笔";
   $("#ledger-total").textContent=" 合计 "+money(c.total);
   var rh="", lastIdx=rows.length?rows[rows.length-1].idx:-1;
+  var box=$("#rows"), prevLast=box._last;
+  var appended=(prevLast!==undefined && c.rows.length>prevLast);
   if(!rows.length) rh='<div class="empty">还没有流水。</div>';
   rows.forEach(function(r){
     rh+='<button class="rtoken'+(r.kind==="op"?" opm":"")+(r.idx===lastIdx?" last":"")+
+      (appended&&r.idx===lastIdx?" new":"")+
       '" data-row="'+r.idx+'" aria-label="第 '+r.idx+' 笔 '+esc(r.op+" "+r.text)+'">'+
       '<span class="idx num">'+pad(r.idx)+'</span><span class="op">'+r.op+'</span>'+
       '<span class="val">'+esc(r.text)+(r.note?'<span class="tag">'+esc(r.note)+'</span>':"")+'</span></button>';
   });
-  $("#rows").innerHTML=rh;
+  box.innerHTML=rh;
   /* 键盘与输入 */
   document.body.classList.toggle("no-keypad",!S.keypad);
   $("#btn-keypad").classList.toggle("on",S.keypad);
+  $("#kbd-fab").classList.toggle("show",!S.keypad&&!S.sheetOpen);
+  syncDock();
   $("#key-minus").classList.toggle("armed",S.subMode);
   $("#key-minus").textContent=S.subMode?"减项":"−";
   renderInput(); updatePreview();
@@ -611,11 +674,16 @@ function render(){
   document.documentElement.setAttribute("data-theme",S.theme);
   document.documentElement.setAttribute("data-font",S.font);
   try{ localStorage.setItem("jiedan.prefs",JSON.stringify({theme:S.theme,font:S.font})); }catch(e){}
-  var box=$("#rows");
   if(box._last!==c.rows.length){
     box._last=c.rows.length;
     if(box.scrollHeight>box.clientHeight+4) box.scrollTop=box.scrollHeight; else box.scrollTop=0;
   }
+}
+/* 键盘停靠区高度：展开时取实际高度，收起时归零，配合 CSS 过渡 */
+function syncDock(){
+  var dock=$("#dock"), hide=!S.keypad||S.sheetOpen;
+  if(!dock) return;
+  dock.style.height=hide?"0px":($("#inputbar").offsetHeight+$("#keypad").offsetHeight)+"px";
 }
 function renderInput(){
   $("#price-text").textContent=S.input;
@@ -686,6 +754,21 @@ function keypadInput(k){
       (o.label||o.k)+"</button>";
   }).join("");
 })();
+/* 在数字键盘区域向下滑动收起键盘（FlexiCalc v1.6.0） */
+(function(){
+  var kp=$("#keypad"), start=null;
+  kp.addEventListener("touchstart",function(e){
+    if(e.touches.length!==1) return;
+    start={x:e.touches[0].clientX,y:e.touches[0].clientY};
+  },{passive:true});
+  kp.addEventListener("touchend",function(e){
+    if(!start||!S.keypad) return;
+    var t=e.changedTouches[0], dx=t.clientX-start.x, dy=t.clientY-start.y;
+    start=null;
+    if(dy>60 && Math.abs(dy)>Math.abs(dx)*1.4){ S.keypad=false; render(); }
+  },{passive:true});
+  kp.addEventListener("touchcancel",function(){ start=null; },{passive:true});
+})();
 /* 物理键盘（桌面） */
 document.addEventListener("keydown",function(e){
   if(S.sheetOpen) return;
@@ -741,6 +824,7 @@ document.addEventListener("click",function(e){
   if(t.id==="btn-export"){ openExport(); return; }
   if(t.id==="btn-settings"){ openSettings(); return; }
   if(t.id==="btn-keypad"){ S.keypad=!S.keypad; render(); return; }
+  if(t.id==="kbd-fab"){ S.keypad=true; render(); return; }
   if(t.id==="chip-new"){ openNewBill(); return; }
   if(t.id==="chip-ledger"){ newLedger(); return; }
   if(t.id==="btn-only"){ S.onlyNonZero=!S.onlyNonZero; render(); return; }
@@ -754,7 +838,7 @@ document.addEventListener("click",function(e){
   if(t.dataset.price){
     if(S.longFired){ S.longFired=false; return; }
     stepPrice("+",parseInt(t.dataset.price,10)); return; }
-  if(t.dataset.row){ openRow(parseInt(t.dataset.row,10)); return; }
+  if(t.dataset.row){ openRow(parseInt(t.dataset.row,10),t); return; }
   if(t.dataset.keypad!==undefined){ keypadInput(t.dataset.keypad); return; }
   if(t.dataset.sheetclose!==undefined){ closeSheet(); return; }
   if(t.dataset.action){ sheetAction(t.dataset.action,t); return; }
@@ -762,16 +846,34 @@ document.addEventListener("click",function(e){
 
 /* ---------- Sheet 系统：名字输入用系统键盘 ---------- */
 var sheetKind=null;
-function closeSheet(){ $("#sheets").innerHTML=""; sheetKind=null; S.sheetOpen=false;
-  document.body.classList.remove("sheet-open"); }
+function closeSheet(){
+  $("#sheets").innerHTML=""; sheetKind=null; S.sheetOpen=false;
+  document.body.classList.remove("sheet-open");
+  $("#kbd-fab").classList.toggle("show",!S.keypad);
+  syncDock();
+}
 function sheet(title,body){
   sheetKind=title; S.sheetOpen=true; document.body.classList.add("sheet-open");
+  $("#kbd-fab").classList.remove("show"); syncDock();
   $("#sheets").innerHTML='<div class="sheet-mask" data-sheetclose="1"><div class="sheet" data-stop="1">'+
     '<h2>'+esc(title)+'<span class="spacer"></span><button class="btn" data-sheetclose="1">关闭</button></h2>'+
     body+"</div></div>";
 }
+/* 锚定在流水 token 旁的轻量操作浮层（不遮挡录入上下文） */
+function popover(title,body,anchor){
+  sheetKind=title; S.sheetOpen=true; document.body.classList.add("sheet-open");
+  $("#kbd-fab").classList.remove("show"); syncDock();
+  var r=anchor&&anchor.getBoundingClientRect?anchor.getBoundingClientRect():null;
+  var vw=window.innerWidth||390, vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  var left=r?Math.max(8,Math.min(vw-238,r.left)):Math.max(8,(vw-230)/2);
+  var top=r?Math.max(8,Math.min(vh-190,r.bottom+8)):Math.max(8,(vh-170)/2);
+  $("#sheets").innerHTML='<div class="pop-mask" data-sheetclose="1"></div>'+
+    '<div class="pop" style="left:'+Math.round(left)+'px;top:'+Math.round(top)+'px">'+
+    '<h3>'+esc(title)+'</h3>'+body+"</div>";
+}
 $("#sheets").addEventListener("click",function(e){
-  if(e.target.dataset && e.target.dataset.sheetclose!==undefined && e.target.classList.contains("sheet-mask")) closeSheet();
+  if(e.target.dataset && e.target.dataset.sheetclose!==undefined &&
+     (e.target.classList.contains("sheet-mask")||e.target.classList.contains("pop-mask"))) closeSheet();
 });
 
 function openNewBill(){
@@ -828,11 +930,11 @@ function openInspector(price){
       return '<div class="list-item"><div class="main"><div class="t">第 '+r.idx+' 行 · '+r.op+" "+esc(r.text)+
         '</div><div class="d">当时累计 '+money(r.run)+'</div></div></div>'; }).join(""):'<div class="note">无</div>'));
 }
-function openRow(idx){
+function openRow(idx,anchor){
   var c=compute(activeBill()), r=null;
   c.rows.forEach(function(x){ if(x.idx===idx) r=x; });
   if(!r) return;
-  sheet("第 "+idx+" 行",
+  popover("第 "+idx+" 行",
     '<div class="note">'+esc(r.op+" "+r.text)+" · 当时累计 "+money(r.run)+"</div>"+
     '<div class="field"><button class="btn" data-action="copyrow" data-v="'+esc(r.raw.trim())+'">复制此行</button>'+
     (r.kind==="pm"?'<button class="btn" data-action="copyprice" data-v="'+esc(r.text)+'">复制此价</button>'+
