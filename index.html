@@ -28,7 +28,7 @@ html[data-theme="dark"],html[data-theme="auto"].is-dark{
   --accent:#5b8dff; --accent-text:#ffffff; --warn:#d9a441;
   --accent-soft:#24334f; --accent-line:#3a5280; --grid:rgba(255,255,255,.04);
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",system-ui,sans-serif;
   font-size:var(--fs-md);-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
@@ -267,7 +267,7 @@ body.no-keypad #toast,body.sheet-open #toast{bottom:calc(54px + env(safe-area-in
 
 <script>
 "use strict";
-var APP_VER="2026.12.31b"; /* 发版时改这里，并同步递增 sw.js 的 CACHE 版本 */
+var APP_VER="2026.12.31c"; /* 发版时改这里，并同步递增 sw.js 的 CACHE 版本 */
 /* ============================================================
    结单计算器 Demo —— 文本为唯一事实源
    Kalkyl：自定义计算键盘、结构化行/序号、即时结果、纯文本文件、本地化数字格式
@@ -504,7 +504,7 @@ function appendPrice(cents,op,msg,kind){
 function stepPrice(dir,price){
   if(dir==="-"){
     S.decPrice=price;
-    appendPrice(price,"-","− 减掉一项 "+plain(price)+" · 净个数 −1","warn");
+    appendPrice(price,"-",undefined,"warn");
   }else appendPrice(price,"+");
 }
 function newBill(person){
@@ -783,7 +783,9 @@ function openNewBill(){
     '<div class="field"><label>人名</label><input id="new-person" placeholder="如 小美" autocomplete="off"></div>'+
     '<div class="field">'+(chips||'<span class="note">暂无历史人名</span>')+'</div>'+
     '<div class="field"><button class="btn primary" data-action="newbill">创建并切换</button></div>');
-  setTimeout(function(){ var el=$("#new-person"); if(el) el.focus(); },60);
+  /* 同步聚焦：保留点击手势上下文，iOS 主屏 Web App 才会弹出系统键盘 */
+  var el=$("#new-person");
+  if(el){ el.focus(); setTimeout(function(){ if(document.activeElement!==el) el.focus(); },60); }
 }
 function openSearch(){
   sheet("检索记录",
@@ -792,7 +794,9 @@ function openSearch(){
     '<button class="btn" data-action="search-all">全部</button></div>'+
     '<div id="search-result"></div>'+
     '<div class="note">范围：本机已创建或已导入的账本；iCloud Drive 里未导入的文件搜不到。</div>');
-  setTimeout(function(){ var el=$("#q"); if(el){ el.focus(); el.addEventListener("input",doSearch); } },60);
+  var qel=$("#q");
+  if(qel){ qel.focus(); qel.addEventListener("input",doSearch);
+    setTimeout(function(){ if(document.activeElement!==qel) qel.focus(); },60); }
   doSearch("");
 }
 function doSearch(q){
