@@ -18,7 +18,7 @@
   --accent:#2f6fed; --accent-text:#ffffff; --warn:#a8730a;
   --accent-soft:#e9f0ff; --accent-line:#cbdcff; --grid:rgba(0,0,0,.035);
   --fs-xs:11px; --fs-sm:13px; --fs-md:16px; --fs-lg:18px; --fs-total:28px;
-  --radius:9px; --row-h:30px; --key-h:56px;
+  --radius:9px; --row-h:30px; --key-h:48px;
 }
 html[data-font="sm"]{--fs-xs:10px;--fs-sm:11px;--fs-md:14px;--fs-lg:16px;--fs-total:25px}
 html[data-font="lg"]{--fs-xs:12px;--fs-sm:14px;--fs-md:18px;--fs-lg:20px;--fs-total:32px}
@@ -101,6 +101,8 @@ header{flex:none;padding:calc(2px + env(safe-area-inset-top)) 8px 3px;
 .pchip.zero .n{color:var(--tertiary)}
 .pchip.neg{border-color:var(--warn)}
 .pchip.flash{animation:flash .45s ease}
+.pchip.dec{animation:decFlash .6s ease;border-color:var(--warn)}
+@keyframes decFlash{0%{box-shadow:0 0 0 3px var(--warn);transform:scale(.94)}100%{box-shadow:none;transform:scale(1)}}
 .pchip.pressed{box-shadow:0 0 0 2px var(--warn)}
 @keyframes flash{0%{box-shadow:0 0 0 2px var(--accent)}100%{box-shadow:none}}
 .empty{padding:8px 2px;color:var(--tertiary);font-size:var(--fs-xs)}
@@ -128,10 +130,12 @@ header{flex:none;padding:calc(2px + env(safe-area-inset-top)) 8px 3px;
 .key:active{background:var(--accent);color:var(--accent-text)}
 .price-display{flex:1;min-width:0;min-height:40px;padding:0 11px;border:1px solid var(--sep);
   border-radius:8px;background:var(--bg);color:var(--text);font-size:var(--fs-lg);font-weight:600;
-  display:flex;align-items:center;font-variant-numeric:tabular-nums}
-.price-display:empty:before{content:"输入新价位";color:var(--tertiary);font-size:var(--fs-sm);font-weight:400}
-.price-display:after{content:"";width:1px;height:14px;background:var(--accent);margin-left:2px;
+  display:flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums}
+.price-display .caret{width:2px;height:18px;background:var(--accent);border-radius:1px;flex:none;
   animation:blink 1.1s step-end infinite}
+.price-display .ph{color:var(--tertiary);font-size:var(--fs-sm);font-weight:400}
+.price-display.has-input .caret{order:1}
+.price-display.has-input .ph{display:none}
 @keyframes blink{50%{opacity:0}}
 .primary{min-height:40px;padding:0 14px;border-radius:8px;background:var(--accent);
   color:var(--accent-text);font-weight:600;flex:none;font-size:var(--fs-md)}
@@ -141,21 +145,24 @@ header{flex:none;padding:calc(2px + env(safe-area-inset-top)) 8px 3px;
 
 /* E 默认数字键盘：FlexiCalc 式大按键、柔和立体层次 */
 #keypad{flex:none;background:var(--surface);border-top:1px solid var(--sep);
-  padding:6px 10px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  padding:5px 10px 7px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 #keypad .key{min-width:0;width:100%;min-height:var(--key-h);padding:0;font-size:var(--fs-lg);
   font-weight:600;border-radius:10px;background:var(--surface2);border:1px solid transparent;
   box-shadow:0 1px 0 var(--sep)}
 #keypad .key.fn{background:var(--surface);border-color:var(--sep);font-weight:500;color:var(--secondary)}
-#keypad .key[data-keypad="×"],#keypad .key[data-keypad="÷"]{
-  background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-weight:600}
+/* 最后一列（⌫ / ÷ / × / .9）整列蓝底，参考 FlexiCalc 的运算符列
+   0 占两格，所以 .9 是第 15 个子元素，需单独纳入 */
+#keypad .key:nth-child(4n),#keypad .key:last-child{background:var(--accent);border-color:transparent;
+  color:var(--accent-text);font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.14)}
 #keypad .key:active{background:var(--accent);color:var(--accent-text);transform:scale(.96)}
+#keypad .key:nth-child(4n):active,#keypad .key:last-child:active{filter:brightness(.88)}
 #keypad .key.span2{grid-column:span 2}
 body.no-keypad #keypad,body.sheet-open #keypad{display:none}
 body.sheet-open #inputbar{display:none}
 
 /* 矮屏收紧，保证价位区与流水区仍可滚动 */
 @media (max-height:640px){
-  :root{--key-h:48px;--fs-total:24px}
+  :root{--key-h:42px;--fs-total:24px}
   .icon-btn{width:34px;height:34px}
   .hd-top{min-height:30px}.hd-bottom{min-height:26px}
   .chip{min-height:30px}.pchip{min-height:30px}.rtoken{min-height:28px}
@@ -192,6 +199,8 @@ pre.preview-box{background:var(--bg);border:1px solid var(--sep);border-radius:7
   z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:88vw;text-align:center}
 body.no-keypad #toast,body.sheet-open #toast{bottom:calc(54px + env(safe-area-inset-bottom))}
 #toast.show{opacity:.94}
+#toast.warn{background:var(--warn);color:#fff;font-size:var(--fs-md);font-weight:600;
+  padding:10px 16px;border-radius:11px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .warn-bar{flex:none;background:var(--surface2);color:var(--warn);font-size:var(--fs-xs);
   padding:2px 8px;display:flex;gap:5px;align-items:center;min-height:18px}
 .warn-bar span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -243,7 +252,7 @@ body.no-keypad #toast,body.sheet-open #toast{bottom:calc(54px + env(safe-area-in
   <footer id="inputbar">
     <div class="keys">
       <button class="key" id="key-minus" title="减项模式">−</button>
-      <div class="price-display num" id="price-display"></div>
+      <div class="price-display num" id="price-display"><span class="caret"></span><span id="price-text"></span><span class="ph">输入新价位</span></div>
       <button class="primary" id="btn-commit">记一笔</button>
     </div>
     <div class="preview" id="preview"></div>
@@ -258,7 +267,7 @@ body.no-keypad #toast,body.sheet-open #toast{bottom:calc(54px + env(safe-area-in
 
 <script>
 "use strict";
-var APP_VER="2026.12.31"; /* 发版时改这里，并同步递增 sw.js 的 CACHE 版本 */
+var APP_VER="2026.12.31b"; /* 发版时改这里，并同步递增 sw.js 的 CACHE 版本 */
 /* ============================================================
    结单计算器 Demo —— 文本为唯一事实源
    Kalkyl：自定义计算键盘、结构化行/序号、即时结果、纯文本文件、本地化数字格式
@@ -280,9 +289,11 @@ function money(cents){
   return (neg?"-":"")+"¥"+(v/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");
 }
 function plain(cents){ return (cents/100).toFixed(2); }
-function toast(msg){
-  var t=$("#toast"); t.textContent=msg; t.classList.add("show");
-  clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove("show"); },1300);
+function toast(msg,kind){
+  var t=$("#toast"); t.textContent=msg;
+  t.classList.toggle("warn",kind==="warn");
+  t.classList.add("show");
+  clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove("show"); },kind==="warn"?1900:1300);
 }
 
 /* ---------- 存储 ---------- */
@@ -416,7 +427,7 @@ function compute(bill){
 var S={
   ledgers:[], activeId:null, billIdx:0, subMode:false, onlyNonZero:false, filter:"all",
   theme:"auto", font:"md", flashPrice:null,
-  input:"", keypad:true, sheetOpen:false, exportExt:"txt",
+  input:"", keypad:true, sheetOpen:false, exportExt:"txt", decPrice:null,
   undoStack:[], redoStack:[], longFired:false
 };
 function activeLedger(){
@@ -455,25 +466,25 @@ function billBounds(lines,idx){
   if(idx<0||idx>=starts.length) return null;
   return {start:starts[idx], end:(idx+1<starts.length?starts[idx+1]:lines.length)};
 }
-function commit(nextText,okMsg,skipUndo){
+function commit(nextText,okMsg,skipUndo,kind){
   var L=activeLedger(); if(!L) return;
   var finalText=withViews(nextText), prev=L.text;
   if(!skipUndo && prev!==nextText){
     S.undoStack.push(prev); if(S.undoStack.length>60) S.undoStack.shift(); S.redoStack=[];
   }
   Storage.put({id:L.id,text:finalText}).then(function(){
-    L.text=finalText; L.exported=false; render(); if(okMsg) toast(okMsg);
+    L.text=finalText; L.exported=false; render(); if(okMsg) toast(okMsg,kind);
   }).catch(function(e){ toast("保存失败，未改动："+(e&&e.message||e)); });
 }
-function mutateActiveBill(fn,msg){
+function mutateActiveBill(fn,msg,kind){
   var L=activeLedger(); if(!L) return;
   var lines=stripViews(L.text), b=billBounds(lines,S.billIdx);
   if(!b){ toast("请先新建结单记录"); return; }
   var res=fn(lines.slice(b.start+1,b.end));
   if(res===false) return;
-  commit(lines.slice(0,b.start+1).concat(res,lines.slice(b.end)).join("\n"),msg);
+  commit(lines.slice(0,b.start+1).concat(res,lines.slice(b.end)).join("\n"),msg,false,kind);
 }
-function appendLine(raw,msg){ mutateActiveBill(function(b){ b.push(raw); return b; },msg); }
+function appendLine(raw,msg,kind){ mutateActiveBill(function(b){ b.push(raw); return b; },msg,kind); }
 function undo(){
   if(!S.undoStack.length){ toast("没有可撤销的操作"); return; }
   var L=activeLedger(); if(!L) return;
@@ -486,11 +497,16 @@ function redo(){
 }
 function resetHistory(){ S.undoStack=[]; S.redoStack=[]; }
 /* 排序区：点=+1（追加 +p），长按=−1（追加 -p，净个数与总价各减一） */
-function appendPrice(cents,op,msg){
+function appendPrice(cents,op,msg,kind){
   S.flashPrice=cents;
-  appendLine(op+" "+plain(cents),msg===undefined?((op==="-"?"− ":"+ ")+plain(cents)):msg);
+  appendLine(op+" "+plain(cents),msg===undefined?((op==="-"?"− ":"+ ")+plain(cents)):msg,kind);
 }
-function stepPrice(dir,price){ appendPrice(price,dir==="-"?"-":"+"); }
+function stepPrice(dir,price){
+  if(dir==="-"){
+    S.decPrice=price;
+    appendPrice(price,"-","− 减掉一项 "+plain(price)+" · 净个数 −1","warn");
+  }else appendPrice(price,"+");
+}
 function newBill(person){
   var L=activeLedger(); if(!L) return;
   var p=clampName(person), lines=stripViews(L.text);
@@ -548,11 +564,12 @@ function render(){
   gs.forEach(function(g){
     var cls=g.count===0?" zero":(g.count<0?" neg":"");
     if(S.flashPrice===g.price) cls+=" flash";
+    if(S.decPrice===g.price) cls+=" dec";
     ph+='<button class="pchip'+cls+'" data-price="'+g.price+'" aria-label="'+plain(g.price)+
       ' 点加一 长按减一"><span class="p num">'+plain(g.price)+'</span>'+
       '<span class="n num">×'+g.count+(g.count<0?" !":"")+'</span></button>';
   });
-  pg.innerHTML=ph; S.flashPrice=null;
+  pg.innerHTML=ph; S.flashPrice=null; S.decPrice=null;
   /* 下区：整体一行式内联流水，只给整体总价 */
   var rows=c.rows.filter(function(r){
     if(r.kind==="other" && !r.text) return false;
@@ -599,7 +616,10 @@ function render(){
     if(box.scrollHeight>box.clientHeight+4) box.scrollTop=box.scrollHeight; else box.scrollTop=0;
   }
 }
-function renderInput(){ $("#price-display").textContent=S.input; }
+function renderInput(){
+  $("#price-text").textContent=S.input;
+  $("#price-display").classList.toggle("has-input",!!S.input);
+}
 function updatePreview(){
   var c=compute(activeBill()), v=S.input.trim();
   if(!v){ $("#preview").innerHTML="当前累计 <b>"+money(c.total)+"</b>"; return; }
