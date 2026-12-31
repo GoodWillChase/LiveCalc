@@ -1,6 +1,6 @@
 /* 最小离线壳：只缓存应用外壳，不缓存任何结单数据（数据留在 IndexedDB）
    每次发版把下面的版本号递增，activate 会清掉旧缓存 */
-const CACHE = "jiedan-shell-20261231c";
+const CACHE = "jiedan-shell-20261231d";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

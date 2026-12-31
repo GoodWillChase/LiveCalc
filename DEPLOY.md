@@ -83,6 +83,15 @@ wrangler pages deploy ./ --project-name=jiedan --commit-dirty=true
 4. `git add -A && git commit -m "..." && git push`（或 `wrangler pages deploy`）
 5. 在 iPhone 上**完全关闭主屏 App 再重开一次**（iOS 主屏 Web App 有时会保留上一个页面快照，重开确保拿到新版），到「设置」底部核对版本号
 
+### 不用重新「添加到主屏幕」
+
+主屏图标只是指向同一个 HTTPS 地址的快捷方式，数据按 **域名（origin）** 存在 IndexedDB 里。只要地址不变，更新后**无需刷新 Safari、也无需重新添加图标**：
+
+- 正常情况：推完代码后，把主屏 App 从后台上划关闭，再打开就是新版（Service Worker 是网络优先，且每次发版 `CACHE` 递增会自动清旧缓存）
+- 若 iOS 仍显示旧快照：用 Safari 打开同一地址刷新一次（这**不会**影响主屏图标，也不用重新添加），然后回到主屏 App 看设置页版本号
+- 只有**换了域名/路径/`start_url`**、**删了主屏图标**或**清了网站数据**，才需要重新添加；其中换 origin 会让本机账本读不到，所以地址一旦定下就不要改
+- 离线时只能看到上次缓存的旧版，联网后重开即自动更新
+
 **数据不丢的三条铁律**：
 - **域名、路径、`manifest.webmanifest` 的 `id` 与 `start_url` 永远不变**。换了域名或改了 `start_url`，浏览器会视为另一个站点，IndexedDB 里的账本看起来就「没了」
 - 不删主屏图标、不清 Safari 网站数据；真要清理前先导出账本

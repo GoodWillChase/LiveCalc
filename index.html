@@ -267,7 +267,7 @@ body.no-keypad #toast,body.sheet-open #toast{bottom:calc(54px + env(safe-area-in
 
 <script>
 "use strict";
-var APP_VER="2026.12.31c"; /* 发版时改这里，并同步递增 sw.js 的 CACHE 版本 */
+var APP_VER="2026.12.31d"; /* 发版时改这里，并同步递增 sw.js 的 CACHE 版本 */
 /* ============================================================
    结单计算器 Demo —— 文本为唯一事实源
    Kalkyl：自定义计算键盘、结构化行/序号、即时结果、纯文本文件、本地化数字格式
@@ -288,7 +288,8 @@ function money(cents){
   var neg = cents<0, v=Math.abs(cents);
   return (neg?"-":"")+"¥"+(v/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");
 }
-function plain(cents){ return (cents/100).toFixed(2); }
+/* 价位显示最多一位小数：5.90→5.9，5.00→5，199.90→199.9；两位小数如 5.95 原样保留 */
+function plain(cents){ return (cents/100).toFixed(2).replace(/0$/,"").replace(/\.$/,""); }
 function toast(msg,kind){
   var t=$("#toast"); t.textContent=msg;
   t.classList.toggle("warn",kind==="warn");
