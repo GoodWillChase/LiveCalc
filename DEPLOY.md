@@ -4,8 +4,8 @@
 
 ## 当前线上地址（已部署）
 
-- **仓库**：`https://github.com/GoodWillChase/calc-jiedan`（public，main 分支根目录）
-- **访问地址**：`https://goodwillchase.github.io/calc-jiedan/`
+- **仓库**：`https://github.com/GoodWillChase/LiveCalc`（public，main 分支根目录）
+- **访问地址**：`https://goodwillchase.github.io/LiveCalc/`（**区分大小写**，必须大写 `L` 和 `C`）
 - **iPhone 添加主屏**：Safari 打开上面地址 → 分享 → 添加到主屏幕，命名「结单」
 - **以后更新（一条命令）**：在 `/Users/zhang/code/Calc` 下执行
 
@@ -14,6 +14,8 @@
   ```
 
   发版前记得按下面第四节递增 `APP_VER` 与 `sw.js` 的 `CACHE`。本地调研文档已写进 `.gitignore`，`git add -A` 不会把它们推上去。
+
+> **2026-12-31 改名提醒**：远端仓库由 `calc-jiedan` 改名为 `LiveCalc`，线上地址随之变为 `https://goodwillchase.github.io/LiveCalc/`。旧地址已 404，原主屏图标需删除后重新添加；由于域名路径变了，IndexedDB 属于不同 origin，旧地址下未导出的账本不会自动出现在新地址里（若旧地址下有真实数据，可先临时恢复旧仓库导出再迁移）。
 
 ## 一、最省事且最好更新的方案：GitHub Pages
 
@@ -28,14 +30,14 @@ git init
 git add index.html manifest.webmanifest sw.js README.md DEPLOY.md
 git commit -m "结单计算器 demo"
 gh auth login                      # 已登录可跳过
-gh repo create calc-jiedan --public --source=. --remote=origin --push
+gh repo create LiveCalc --public --source=. --remote=origin --push
 ```
 
 然后打开 GitHub 仓库 → **Settings → Pages → Build and deployment**：
 - Source：`Deploy from a branch`
 - Branch：`main` / `/(root)` → Save
 
-等约 1 分钟，访问 `https://<你的用户名>.github.io/calc-jiedan/` 确认能打开。
+等约 1 分钟，访问 `https://<你的用户名>.github.io/LiveCalc/` 确认能打开。
 
 > 若不想把源码公开，可建私有仓库 + GitHub Pro，或改用下面 Cloudflare Pages 方案（私有仓库也能免费部署）。
 
